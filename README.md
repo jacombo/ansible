@@ -64,3 +64,14 @@ To override Git user details from the command line:
 ```bash
 sudo ansible-playbook playbook.yml -e "git_user_name='Your Name' git_user_email='your.email@example.com'"
 ```
+
+#### Enable/Disable GRUB Configuration (optional)
+Update `/etc/default/grub` (`GRUB_CMDLINE_LINUX_DEFAULT` defaults to `quiet splash amdgpu.dcdebugmask=0x12 amdgpu.ppfeaturemask=0xfff7ffff amdgpu.runpm=0 processor.max_cstate=5`) and run `update-grub`:
+```bash
+sudo ansible-playbook playbook.yml -e "update_grub=true"
+```
+
+To override the kernel parameters as well:
+```bash
+sudo ansible-playbook playbook.yml -e "update_grub=true grub_cmdline_linux_default='quiet splash'"
+```

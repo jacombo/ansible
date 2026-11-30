@@ -13,8 +13,10 @@
     install_chrome: false
     install_antigravity_cli: false
     install_antigravity_ide: false
+    update_grub: false
     git_user_email: "zdenek.jakubec@gmail.com"
     git_user_name: "Zdenek Jakubec"
+    grub_cmdline_linux_default: "quiet splash amdgpu.dcdebugmask=0x12 amdgpu.ppfeaturemask=0xfff7ffff amdgpu.runpm=0 processor.max_cstate=5"
 
   tasks:
     # --- Base Packages & Unattended Upgrades ---
@@ -280,6 +282,16 @@
         enabled: true
         state: started
 
+    # --- GRUB Configuration ---
+    - name: Configure GRUB_CMDLINE_LINUX_DEFAULT in /etc/default/grub
+      ansible.builtin.lineinfile:
+        path: /etc/default/grub
+        regexp: '^(#\s*)?GRUB_CMDLINE_LINUX_DEFAULT='
+        line: 'GRUB_CMDLINE_LINUX_DEFAULT="{{ grub_cmdline_linux_default }}"'
+        state: present
+      when: update_grub | bool
+      notify: Update GRUB
+
   handlers:
     - name: Reload systemd daemon
       ansible.builtin.systemd:
@@ -289,3 +301,8 @@
       ansible.builtin.systemd:
         name: unattended-upgrades.service
         state: restarted
+
+    - name: Update GRUB
+      ansible.builtin.command:
+        cmd: update-grub
+      changed_when: true
