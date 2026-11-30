@@ -56,8 +56,8 @@
         name: "{{ item.name }}"
         value: "{{ item.value }}"
         scope: global
-      become_user: "{{ ansible_env.SUDO_USER }}"
-      when: ansible_env.SUDO_USER is defined and ansible_env.SUDO_USER != 'root'
+      become_user: "{{ ansible_facts['env']['SUDO_USER'] }}"
+      when: ansible_facts['env']['SUDO_USER'] is defined and ansible_facts['env']['SUDO_USER'] != 'root'
       loop:
         - { name: "user.email", value: "{{ git_user_email }}" }
         - { name: "user.name", value: "{{ git_user_name }}" }
